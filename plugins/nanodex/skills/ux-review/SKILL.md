@@ -8,7 +8,7 @@ description: >
   or "streamline the interface".
 argument-hint: "[optional: page, component, or scope to review]"
 disable-model-invocation: true
-allowed-tools: Read, Glob, Grep, Task, Bash, Edit, Write
+allowed-tools: Read, Glob, Grep, Agent, Task, Bash, Edit, Write
 ---
 
 # UX Review — 10-Expert Panel

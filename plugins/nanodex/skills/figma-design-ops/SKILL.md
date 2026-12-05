@@ -7,7 +7,7 @@ description: >
   or "dev handoff".
 argument-hint: "[scope=full design-dir=path/to/design-system]"
 disable-model-invocation: true
-allowed-tools: Read, Glob, Grep, Task, Bash, Edit, Write
+allowed-tools: Read, Glob, Grep, Agent, Task, Bash, Edit, Write
 ---
 
 # Figma Design Ops — 3-Specialist Panel

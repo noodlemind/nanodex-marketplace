@@ -7,7 +7,7 @@ description: >
   direction", or "build a brand".
 argument-hint: "[name=Company industry=SaaS audience=developers value-prop='Ship faster']"
 disable-model-invocation: true
-allowed-tools: Read, Glob, Grep, Task, Bash, Edit, Write
+allowed-tools: Read, Glob, Grep, Agent, Task, Bash, Edit, Write
 ---
 
 # Brand Identity — 5-Expert Creative Director Panel

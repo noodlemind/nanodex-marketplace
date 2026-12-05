@@ -1,6 +1,7 @@
 {
-  "name": "nanodex-plugin",
-  "version": "1.2.0",
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "nanodex",
+  "version": "1.2.1",
   "description": "Expert-driven skills and agents for code quality, UX review, brand identity, design systems, and Figma design ops",
   "author": {
     "name": "noodlemind",

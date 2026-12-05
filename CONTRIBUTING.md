@@ -4,8 +4,7 @@
 
 ```
 plugins/nanodex/
-  .claude-plugin/plugin.json    # Plugin metadata (name: nanodex-plugin)
-  CLAUDE.md                     # This file
+  .claude-plugin/plugin.json    # Plugin metadata (name: nanodex)
   skills/                       # User-facing skills (SKILL.md files)
     ux-review/                  # 10-expert UX review panel
     code-review/                # 3-agent code quality review
@@ -13,8 +12,7 @@ plugins/nanodex/
     brand-identity/             # 5-expert brand identity panel
     design-system/              # 6-expert design system panel
     figma-design-ops/           # 3-specialist Figma design ops
-  agents/                       # Subagent definitions (.md files)
-    review/                     # Review-focused agents
+  agents/                       # Subagent definitions (.md files), flat
   hooks/                        # Lifecycle hooks
     hooks.json                  # Hook configuration (NOT in plugin.json)
     post-edit-lint.sh           # Auto-lint after file edits
@@ -23,7 +21,7 @@ plugins/nanodex/
 ## Naming Conventions
 
 - **Skills:** kebab-case directories with a `SKILL.md` inside
-- **Agents:** kebab-case `.md` files in categorized subdirectories
+- **Agents:** kebab-case `.md` files directly in `agents/`
 - **Hooks:** `hooks.json` for config, shell scripts for execution
 - **References:** supporting docs in a `references/` subdirectory within each skill
 
@@ -40,7 +38,7 @@ plugins/nanodex/
 
 ## Adding a New Agent
 
-1. Create `agents/<category>/<agent-name>.md` with YAML frontmatter:
+1. Create `agents/<agent-name>.md` with YAML frontmatter:
    - `name`: agent identifier
    - `description`: what it does and when to use it
    - `tools`: tool list (NO Bash for review-only agents)
@@ -52,7 +50,9 @@ plugins/nanodex/
 
 - **Hooks go in `hooks/hooks.json`**, never in plugin.json
 - **Review-only agents never get Bash access** — prevents prompt injection via code under review
-- **Plugin name (`nanodex-plugin`) differs from directory name (`nanodex`)** — avoids EXDEV bug
+- **Plugin id is `nanodex`** — skills and agents are namespaced under it (`/nanodex:ux-review`, `nanodex:security-reviewer`). Keep it different from the marketplace name `nanodex-marketplace`. A same-name collision used to fail install on Linux with `EXDEV`; that installer bug was fixed in February 2026, and the directory name (`plugins/nanodex`) can match the plugin id.
+- **Do not put a `CLAUDE.md` in the plugin root** — Claude Code does not load it as project context, and `claude plugin validate --strict` warns. Contributor notes live in this file at the repository root.
+- **Plugin agent files stay flat under `agents/`** — Claude Code still discovers subfolders, but a folder becomes part of the scoped id (`nanodex:review:security-reviewer`). The code-review skill addresses `nanodex:security-reviewer`, `nanodex:performance-analyzer`, and `nanodex:architecture-reviewer`.
 - **Keep skill descriptions under 300 chars** — they share a 2% context budget (~16,000 chars)
 - **Skills must support both interactive and non-interactive modes** — check for `$ARGUMENTS`
 - **Generative skills use behavioral anchors** — not sentinel markers — for prompt injection protection

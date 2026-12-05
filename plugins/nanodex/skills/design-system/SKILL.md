@@ -7,7 +7,7 @@ description: >
   tokens", "component specs", or "build foundations".
 argument-hint: "[stack=nextjs scope=full brand-dir=path/to/direction]"
 disable-model-invocation: true
-allowed-tools: Read, Glob, Grep, Task, Bash, Edit, Write
+allowed-tools: Read, Glob, Grep, Agent, Task, Bash, Edit, Write
 ---
 
 # Design System — 6-Expert Principal Designer Panel
