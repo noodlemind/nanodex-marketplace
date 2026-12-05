@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# post-edit-lint.sh — Runs the project's linter on edited files after Edit/Write/MultiEdit
+# post-edit-lint.sh — Runs the project's linter on edited files after Edit or Write
 # Fired by PostToolUse hook. Reads tool result JSON from stdin.
 
 set -euo pipefail

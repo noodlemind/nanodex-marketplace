@@ -1,0 +1,29 @@
+name: Validate plugin manifests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: claude plugin validate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      # Pinned on purpose. A newer Claude Code release can add validation
+      # rules; bump this version in its own change when you want those rules.
+      - name: Install Claude Code
+        run: npm install -g @anthropic-ai/claude-code@2.1.337
+
+      - name: Validate marketplace and plugin
+        run: |
+          claude plugin validate . --strict
+          claude plugin validate plugins/nanodex --strict

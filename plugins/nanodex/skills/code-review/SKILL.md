@@ -9,7 +9,7 @@ description: >
   or "audit the code".
 argument-hint: "[optional: file paths, PR number, or scope]"
 disable-model-invocation: true
-allowed-tools: Read, Glob, Grep, Task, Bash, Edit, Write
+allowed-tools: Read, Glob, Grep, Agent, Task, Bash, Edit, Write
 ---
 
 # Code Review — Multi-Agent Panel

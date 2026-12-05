@@ -4,6 +4,20 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [1.2.1] - 2026-12-05
+
+### Changed
+- Point `$schema` at SchemaStore. `https://anthropic.com/claude-code/marketplace.schema.json` returns 404; the live schema is `https://json.schemastore.org/claude-code-marketplace.json` (plugin manifest: `https://json.schemastore.org/claude-code-plugin-manifest.json`).
+- Publish the plugin as `nanodex` so installed commands stay `/nanodex:<skill>`, matching this README and the skill text. Marketplace `renames` maps the previous id `nanodex-plugin` to `nanodex`.
+- Move review agents from `agents/review/` to `agents/`. Nested plugin agent folders are still discovered, and the folder is part of the scoped id, which did not match `nanodex:security-reviewer` and the other two ids the code-review skill already uses.
+- Lint hook matches `Edit|Write`. `MultiEdit` is not a current built-in tool. The command uses exec form so `${CLAUDE_PLUGIN_ROOT}` is not split on spaces.
+- Install instructions follow the current [plugin install docs](https://code.claude.com/docs/en/plugins/install).
+- Move plugin-root `CLAUDE.md` to repository-root `CONTRIBUTING.md`. Claude Code does not load a plugin-root `CLAUDE.md` as project context.
+- Pre-approve the `Agent` tool in skill frontmatter. The spawn tool was renamed from `Task`; skill bodies are otherwise unchanged.
+
+### Added
+- GitHub Actions job that runs `claude plugin validate --strict` on the marketplace and the plugin.
+
 ## [1.2.0] - 2026-03-01
 
 ### Added

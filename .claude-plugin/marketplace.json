@@ -1,20 +1,24 @@
 {
-  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
   "name": "nanodex-marketplace",
-  "description": "Expert-driven AI skills and agents for code quality, UX review, brand identity, design systems, and Figma design ops",
+  "description": "Expert-driven skills, agents, and hooks for Claude Code. Includes a 10-expert UX review panel, multi-agent code review, brand identity generation, design system foundations, Figma design ops, structured planning workflows, and automated linting hooks.",
+  "version": "1.2.1",
   "owner": {
     "name": "noodlemind",
     "url": "https://github.com/noodlemind"
   },
   "metadata": {
     "description": "Expert-driven skills, agents, and hooks for Claude Code. Includes a 10-expert UX review panel, multi-agent code review, brand identity generation, design system foundations, Figma design ops, structured planning workflows, and automated linting hooks.",
-    "version": "1.2.0"
+    "version": "1.2.1"
+  },
+  "renames": {
+    "nanodex-plugin": "nanodex"
   },
   "plugins": [
     {
-      "name": "nanodex-plugin",
+      "name": "nanodex",
       "description": "Expert-driven skills and agents for code quality, UX review, brand identity, design systems, and Figma design ops",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "author": {
         "name": "noodlemind",
         "url": "https://github.com/noodlemind"

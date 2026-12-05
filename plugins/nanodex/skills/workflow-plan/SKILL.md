@@ -7,7 +7,7 @@ description: >
   Use when asked to "plan a feature", "create a plan", "write a spec",
   or "plan implementation".
 argument-hint: "[feature description or topic]"
-allowed-tools: Read, Glob, Grep, Task, Bash, Write
+allowed-tools: Read, Glob, Grep, Agent, Task, Bash, Write
 ---
 
 # Structured Planning Workflow
